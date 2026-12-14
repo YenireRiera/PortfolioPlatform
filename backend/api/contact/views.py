@@ -5,7 +5,7 @@ from rest_framework.throttling import ScopedRateThrottle
 
 from apps.contact.models import ContactMessage
 from .serializers import ContactMessageSerializer
-
+from .serializers import ContactMessageSerializer
 
 class ContactMessageCreateAPIView(generics.CreateAPIView):
     queryset = ContactMessage.objects.all()

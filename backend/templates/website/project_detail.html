@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ project.title }} | Sicot Technology
+{% endblock %}
+
+{% block content %}
+<main class="project-detail">
+
+    <section class="project-detail-header">
+        <a href="{% url 'website:home' %}#proyectos">
+            ← Volver al portafolio
+        </a>
+
+        <span class="section-label">CASO DE ESTUDIO</span>
+        <h1>{{ project.title }}</h1>
+
+        {% if project.client %}
+            <p><strong>Cliente:</strong> {{ project.client }}</p>
+        {% endif %}
+
+        <p>{{ project.full_description }}</p>
+
+        {% if project.main_image %}
+            <img
+                class="project-detail-image"
+                src="{{ project.main_image.url }}"
+                alt="{{ project.title }}"
+            >
+        {% endif %}
+    </section>
+
+    <section class="project-detail-content">
+        <article>
+            <h2>El problema</h2>
+            <p>{{ project.problem }}</p>
+        </article>
+
+        <article>
+            <h2>Objetivo</h2>
+            <p>{{ project.goal }}</p>
+        </article>
+
+        <article>
+            <h2>La solución</h2>
+            <p>{{ project.solution }}</p>
+        </article>
+
+        <article>
+            <h2>Resultados</h2>
+            <p>{{ project.result }}</p>
+        </article>
+
+        {% if project.impact %}
+            <article>
+                <h2>Impacto</h2>
+                <p>{{ project.impact }}</p>
+            </article>
+        {% endif %}
+
+        {% if project.lessons_learned %}
+            <article>
+                <h2>Aprendizajes</h2>
+                <p>{{ project.lessons_learned }}</p>
+            </article>
+        {% endif %}
+
+        <article>
+            <h2>Tecnologías utilizadas</h2>
+            {% for technology in project.technologies.all %}
+                <span class="technology-tag">{{ technology.name }}</span>
+            {% empty %}
+                <p>No se han registrado tecnologías para este proyecto.</p>
+            {% endfor %}
+        </article>
+
+        <div class="project-detail-actions">
+            {% if project.demo_url %}
+                <a class="btn btn-primary"
+                   href="{{ project.demo_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Ver demostración
+                </a>
+            {% endif %}
+
+            {% if project.repo_url %}
+                <a class="btn btn-secondary"
+                   href="{{ project.repo_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Ver código fuente
+                </a>
+            {% endif %}
+        </div>
+    </section>
+
+</main>
+{% endblock %}
