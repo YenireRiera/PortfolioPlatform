@@ -1,7 +1,6 @@
-from django.urls import include, path
+from django.urls import path
 
 from .views import ContactMessageCreateAPIView
-
 
 urlpatterns = [
     path(
@@ -9,5 +8,4 @@ urlpatterns = [
         ContactMessageCreateAPIView.as_view(),
         name="contact-message-create",
     ),
-
 ]
