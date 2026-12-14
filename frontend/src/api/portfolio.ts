@@ -1,18 +1,19 @@
 import { request } from './client'
-import type { Paginated, Project, ProjectDetail, Technology } from '@/types/api'
+import type { Paginated, Project, ProjectDetail, ProjectStatus, Technology } from '@/types/api'
 
 export interface ProjectParams {
   featured?: boolean
-  status?: 'in_progress' | 'completed'
+  status?: ProjectStatus
   search?: string
   ordering?: string
   page?: number
+  page_size?: number
 }
 
 export function getProjects(params: ProjectParams = {}) {
   const query = new URLSearchParams()
   Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined) query.set(key, String(value))
+    if (value !== undefined && value !== '') query.set(key, String(value))
   })
   const qs = query.toString()
   return request<Paginated<Project>>(`/projects/${qs ? `?${qs}` : ''}`)
