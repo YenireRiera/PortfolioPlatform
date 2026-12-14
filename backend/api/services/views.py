@@ -1,5 +1,7 @@
-from rest_framework import generics, filters
+from django.db.models import Prefetch
+from rest_framework import filters, generics
 
+from apps.portfolio.models import Technology
 from apps.services.models import Category, Feature, Service
 
 from .serializers import (
@@ -24,7 +26,13 @@ class ServiceListAPIView(generics.ListAPIView):
         Service.objects
         .filter(active=True)
         .select_related("category")
-        .prefetch_related("features", "technologies")
+        .prefetch_related(
+            "features",
+            Prefetch(
+                "technologies",
+                queryset=Technology.objects.filter(active=True),
+            ),
+        )
     )
 
     serializer_class = ServiceSerializer

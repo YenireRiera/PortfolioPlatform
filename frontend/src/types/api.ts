@@ -7,6 +7,7 @@ export interface Paginated<T> {
 
 export type TechCategory = 'language' | 'framework' | 'database' | 'tool'
 export type TechLevel = 'learning' | 'comfortable' | 'proficient'
+export type ProjectStatus = 'in_progress' | 'completed'
 
 export interface Technology {
   id: number
@@ -25,7 +26,7 @@ export interface Project {
   main_image: string | null
   short_description: string
   technologies: Technology[]
-  status: 'in_progress' | 'completed'
+  status: ProjectStatus
   featured: boolean
   created_at: string
 }
@@ -40,4 +41,48 @@ export interface ProjectDetail extends Project {
   lessons_learned: string
   repo_url: string
   demo_url: string
+}
+
+export interface ServiceCategory {
+  id: number
+  name: string
+  slug: string
+  description: string
+  active: boolean
+}
+
+export interface ServiceFeature {
+  id: number
+  name: string
+}
+
+export type ServiceTechnology = Pick<Technology, 'id' | 'name' | 'category'>
+
+export interface Service {
+  id: number
+  category: ServiceCategory
+  name: string
+  slug: string
+  icon: string
+  short_description: string
+  description: string
+  process: string
+  benefits: string
+  target_audience: string
+  features: ServiceFeature[]
+  technologies: ServiceTechnology[]
+  image: string | null
+  featured: boolean
+  active: boolean
+  created_at: string
+}
+
+export interface ContactPayload {
+  name: string
+  email: string
+  phone: string
+  company: string
+  service: number | null
+  subject: string
+  message: string
 }
