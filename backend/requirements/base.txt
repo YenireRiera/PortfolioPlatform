@@ -1,0 +1,13 @@
+# Dependencias necesarias para ejecutar el proyecto (todos los entornos)
+Django==5.2.16
+python-decouple==3.8
+psycopg[binary]==3.2.10
+
+# API REST
+djangorestframework==3.18.3
+django-filter==26.2
+drf-spectacular==0.30.0
+django-cors-headers==4.9.0
+
+# Soporte para ImageField (imágenes de proyectos y servicios)
+pillow==13.0.0

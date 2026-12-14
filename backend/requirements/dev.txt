@@ -1,0 +1,4 @@
+# Entorno de desarrollo local
+-r base.txt
+
+coverage==7.18.0
