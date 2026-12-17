@@ -18,7 +18,7 @@ export default function FeaturedProjects() {
           <SectionHeading
             eyebrow="Portafolio"
             title="Proyectos destacados"
-            description="Casos reales: el problema, la solución y el resultado."
+            description="Problema, la solución y el resultado."
           />
           <Link to="/proyectos" className={buttonStyles('secondary')}>
             Ver todos

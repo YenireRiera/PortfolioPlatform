@@ -73,8 +73,21 @@ class Project(models.Model):
 
     def save(self, *args, **kwargs):
         if not self.slug:
-            self.slug = slugify(self.title)
+            self.slug = self._generate_unique_slug()
         super().save(*args, **kwargs)
+
+    def _generate_unique_slug(self):
+        """Slug a partir del título: cabe en el campo, no queda vacío y no se repite."""
+        max_length = self._meta.get_field("slug").max_length
+        # Se deja espacio para el sufijo numérico ("-2", "-15"...).
+        base = slugify(self.title)[: max_length - 6].strip("-") or "proyecto"
+
+        slug = base
+        number = 2
+        while Project.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+            slug = f"{base}-{number}"
+            number += 1
+        return slug
 
     def __str__(self):
         return self.title
